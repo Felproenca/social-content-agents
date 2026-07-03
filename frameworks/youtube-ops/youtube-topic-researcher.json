@@ -1,0 +1,68 @@
+{
+  "id": "youtube-topic-researcher",
+  "type": "framework",
+  "category": "frameworks/youtube-ops",
+  "name": "Pesquisador de Assuntos — Demanda Antes de Produção",
+  "source_context": "Framework interno MarketingOS. Papel de pesquisa do YouTube OS: encontrar assuntos com demanda comprovada antes de gastar produção. Método baseado em detecção de outliers (views/inscritos), demanda de busca e banco de ideias pontuado.",
+  "captured_at": "2026-07-03",
+  "updated_at": "2026-07-03",
+  "maturity": "stable",
+  "tags": ["youtube", "research", "topics", "demand", "framework", "outlier", "ideation"],
+  "tensions": [
+    "a ideia não é sua — é do público, você só a encontra",
+    "outlier alheio vale mais que intuição própria"
+  ],
+  "summary": "Sistema de pesquisa de assuntos: detectar outliers (vídeos com views muito acima da média do canal que os publicou), medir demanda de busca e manter um banco de ideias vivo. Cada ideia recebe score de demanda × diferenciação × capacidade de entrega. Só ideias com prova de demanda avançam para packaging. Alimenta o estágio 1 do youtube-ops-pipeline.",
+  "use_cases": [
+    "Decidir os próximos 10 vídeos do canal com evidência, não opinião",
+    "Encontrar formatos validados em nichos vizinhos antes de saturarem no seu",
+    "Responder 'sobre o que gravar' sem depender de inspiração",
+    "Priorizar quando há mais ideias que capacidade de produção"
+  ],
+  "related": ["youtube-ops-pipeline", "youtube-reference-scout", "youtube-seo-packager"],
+  "framework": {
+    "principle": "Demanda se mede, não se adivinha. Produção é cara demais para hipóteses sem evidência.",
+    "sources": {
+      "outliers": {
+        "what": "Vídeos com razão views/inscritos ≥ 3x no canal de origem — sinal de que o TEMA puxou, não a audiência fiel",
+        "how": "Varrer 20–50 canais do nicho e de nichos vizinhos (usar youtube-reference-scout para outras línguas). Registrar título, thumbnail, views, inscritos, idade do vídeo",
+        "signal_strength": "alto"
+      },
+      "search_demand": {
+        "what": "Termos com volume de busca e autosuggest do YouTube",
+        "how": "Autosuggest A–Z no termo raiz, Google Trends comparativo, perguntas em comentários dos top vídeos do termo",
+        "signal_strength": "alto para conteúdo evergreen"
+      },
+      "audience_mining": {
+        "what": "Perguntas repetidas em comentários, DMs, comunidades e vídeos concorrentes",
+        "how": "Extrair comentários dos 10 maiores vídeos do nicho e agrupar perguntas recorrentes",
+        "signal_strength": "médio — valida ângulo, não volume"
+      },
+      "trends": {
+        "what": "Assuntos em ascensão antes do pico",
+        "how": "Google Trends (rising), notícias do setor, lançamentos. Janela curta: produzir em até 7 dias",
+        "signal_strength": "alto mas perecível"
+      }
+    },
+    "idea_bank": {
+      "format": "Uma linha por ideia: tema | evidência de demanda | outlier de referência | ângulo próprio | score | status",
+      "statuses": ["capturada", "com-evidência", "pontuada", "em-packaging", "produzida", "morta"],
+      "hygiene": "Revisão semanal. Ideia sem evidência há 30 dias é movida para morta — o banco é curadoria, não acúmulo"
+    },
+    "scoring": {
+      "formula": "score = demanda (1–5) × diferenciação (1–5) × capacidade (1–5)",
+      "demanda": "5 = múltiplos outliers recentes + busca comprovada; 1 = só intuição",
+      "diferenciacao": "5 = ângulo que ninguém do nicho cobriu; 1 = mais do mesmo",
+      "capacidade": "5 = dá pra produzir bem com o que temos hoje; 1 = exige recursos que não temos",
+      "threshold": "Só entra em packaging com score ≥ 27 (mediana 3 em todos) — abaixo disso, volta pro banco"
+    },
+    "weekly_ritual": [
+      "1. Varrer canais monitorados atrás de novos outliers (30 min)",
+      "2. Capturar ideias novas no banco com evidência anexada",
+      "3. Pontuar ideias que ganharam evidência",
+      "4. Entregar top 3–5 da semana ao packaging com referências anexadas"
+    ],
+    "handoff": "Entrega ao seo_packager e thumbnail_generator: ideia + evidência + outliers de referência + ângulo. Nunca entrega 'tema solto'."
+  },
+  "acquisition_role": "Garante que o canal produz o que o mercado já procura — cada vídeo nasce com demanda comprovada, reduzindo o custo de aquisição por visualização qualificada."
+}

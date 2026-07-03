@@ -1,0 +1,64 @@
+{
+  "id": "youtube-content-repurposer",
+  "type": "framework",
+  "category": "frameworks/youtube-ops",
+  "name": "Repurposer — Um Vídeo, Muitos Formatos",
+  "source_context": "Framework interno MarketingOS. Papel de derivação do YouTube OS: transformar cada vídeo longo em shorts, carrosséis, posts de texto, threads e newsletter. Cada formato tem regra de adaptação própria — repurposing não é recorte, é retradução.",
+  "captured_at": "2026-07-03",
+  "updated_at": "2026-07-03",
+  "maturity": "stable",
+  "tags": ["youtube", "repurposing", "shorts", "formats", "framework", "distribution", "content"],
+  "tensions": [
+    "derivar não é recortar — cada formato tem gramática própria",
+    "o derivado existe para trazer gente ao ativo principal"
+  ],
+  "summary": "Sistema de derivação: cada vídeo longo gera no mínimo 3 shorts, 1 carrossel, 1 post de texto e 1 bloco de newsletter. Cada formato tem regra de retradução (não recorte cru): shorts precisam de hook próprio nos primeiros 1,5s; carrossel converte o argumento em slides; texto converte em narrativa. Todo derivado aponta de volta para o vídeo ou para o CTA de aquisição.",
+  "use_cases": [
+    "Multiplicar a distribuição de cada vídeo sem produção nova",
+    "Manter presença diária em redes com apenas 1–2 gravações por semana",
+    "Testar hooks em shorts antes de investir em vídeo longo do tema",
+    "Alimentar newsletter e blog com o mesmo pipeline de produção"
+  ],
+  "related": ["youtube-ops-pipeline", "youtube-editor-playbook", "youtube-seo-packager", "youtube-automation-stack"],
+  "framework": {
+    "principle": "O vídeo longo é a mina; os derivados são as veias de distribuição. Derivado bom funciona sozinho E puxa para o ativo principal.",
+    "minimum_package_per_video": ["3 shorts verticais", "1 carrossel (LinkedIn/Instagram)", "1 post de texto (LinkedIn/X)", "1 bloco de newsletter", "quotes/frames para stories"],
+    "format_rules": {
+      "shorts": {
+        "source": "Timestamps marcados pelo editor (melhores momentos) — nunca recorte aleatório",
+        "rules": [
+          "Hook próprio nos primeiros 1,5s — o contexto do vídeo longo não existe aqui",
+          "Reenquadrar para 9:16 de verdade (sujeito centralizado), não letterbox",
+          "Legendas queimadas palavra a palavra, alto contraste",
+          "Duração 20–45s: um argumento só, cortado no clímax quando possível",
+          "Final: loop (emenda com o início) ou CTA para o vídeo longo"
+        ]
+      },
+      "carousel": {
+        "structure": "Slide 1 = promessa (mesma lógica de thumbnail) → slides 2–8 = um argumento por slide → slide final = síntese + CTA",
+        "rule": "Converter o ARGUMENTO do vídeo, não a transcrição. Texto grande, uma ideia por slide"
+      },
+      "text_post": {
+        "structure": "Primeira linha = hook (não desperdice com saudação) → história ou argumento em frases curtas → takeaway → link nos comentários",
+        "rule": "Retraduzir para escrita — fala transcrita lê mal. Tom nativo da plataforma"
+      },
+      "newsletter": {
+        "structure": "O insight central do vídeo expandido com o que NÃO coube no vídeo + link para assistir",
+        "rule": "Dar algo exclusivo — newsletter que só repete o vídeo treina o leitor a ignorar"
+      },
+      "thread": {
+        "structure": "Tweet 1 = promessa numerada → um argumento por tweet → último = síntese + link",
+        "rule": "Cada tweet precisa funcionar isolado (será visto fora de contexto)"
+      }
+    },
+    "workflow": [
+      "1. Receber do editor: corte final + timestamps dos melhores momentos",
+      "2. Produzir o pacote mínimo em batch (1 sessão por vídeo)",
+      "3. Agendar espalhado na semana — derivados não competem com o lançamento (D+1 em diante)",
+      "4. Registrar performance por formato para o auditor: qual derivado traz inscritos e cliques?"
+    ],
+    "transcription_leverage": "Transcrição via whisper (ver youtube-automation-stack) é a matéria-prima de carrossel, post, thread e newsletter — automatizar a transcrição, nunca a retradução final",
+    "handoff": "Recebe do editor timestamps + legendas. Entrega calendário de derivados agendados + métricas por formato ao auditor"
+  },
+  "acquisition_role": "Multiplica os pontos de contato de aquisição por vídeo produzido — o mesmo custo de produção alimenta YouTube, shorts, LinkedIn, Instagram, X e e-mail, cada um apontando para o funil."
+}

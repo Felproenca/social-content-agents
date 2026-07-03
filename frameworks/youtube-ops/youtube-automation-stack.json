@@ -1,0 +1,68 @@
+{
+  "id": "youtube-automation-stack",
+  "type": "framework",
+  "category": "frameworks/youtube-ops",
+  "name": "Stack de Automação — Repositórios e Ferramentas",
+  "source_context": "Framework interno MarketingOS. Mapa de automação do YouTube OS: quais etapas do pipeline automatizar, com quais repositórios open-source e APIs, e quais etapas NUNCA automatizar. Curadoria de repos verificados até a data de captura — validar versões antes de adotar.",
+  "captured_at": "2026-07-03",
+  "updated_at": "2026-07-03",
+  "maturity": "stable",
+  "tags": ["youtube", "automation", "open-source", "tools", "framework", "api", "workflow"],
+  "tensions": [
+    "automatizar o mecânico para proteger o criativo",
+    "a automação certa remove horas, a errada remove qualidade"
+  ],
+  "summary": "Mapa de automação por estágio do pipeline com repositórios open-source curados: yt-dlp e YouTube Data API para pesquisa, faster-whisper para transcrição, auto-editor para cortes de silêncio, ffmpeg para processamento em lote, Remotion para vídeo programático e n8n para orquestração. Regra central: automatizar coleta, transcrição e distribuição; nunca automatizar julgamento (packaging, roteiro, retradução).",
+  "use_cases": [
+    "Montar o pipeline técnico do canal com ferramentas gratuitas",
+    "Automatizar coleta de outliers e metadata de concorrentes em lote",
+    "Reduzir horas de edição mecânica (silêncios, legendas, transcrição)",
+    "Orquestrar publicação e repurposing multi-plataforma"
+  ],
+  "related": ["youtube-ops-pipeline", "youtube-reference-scout", "youtube-editor-playbook", "youtube-content-repurposer"],
+  "framework": {
+    "principle": "Automatize o que tem resposta certa (transcrever, cortar silêncio, coletar dados). Mantenha humano o que tem resposta melhor (título, hook, corte criativo).",
+    "automate_vs_human": {
+      "automate": ["coleta de metadata de canais/vídeos", "transcrição", "corte de silêncios", "legendas e tradução bruta", "agendamento e publicação", "relatórios de métricas"],
+      "keep_human": ["seleção e score de ideias", "título e conceito de thumbnail", "roteiro e direção", "corte criativo e ritmo", "retradução de derivados", "resposta a comentários estratégicos"]
+    },
+    "repos_by_stage": {
+      "research_and_scouting": [
+        { "repo": "yt-dlp/yt-dlp", "use": "Extrair metadata em lote (views, datas, títulos, legendas) de canais e buscas — base do scout e do pesquisador. Flag --skip-download para só metadata", "lang": "python" },
+        { "repo": "googleapis/google-api-python-client (YouTube Data API v3)", "use": "Busca programática, estatísticas de canais/vídeos, upload e atualização de metadata. Quota gratuita: 10k unidades/dia", "lang": "python" }
+      ],
+      "transcription_and_subtitles": [
+        { "repo": "SYSTRAN/faster-whisper", "use": "Transcrição local rápida (base do repurposing e das legendas). 4x mais rápido que openai/whisper com mesma qualidade", "lang": "python" },
+        { "repo": "m-bain/whisperX", "use": "Transcrição com timestamps por palavra — essencial para legendas queimadas palavra a palavra em shorts", "lang": "python" }
+      ],
+      "editing_automation": [
+        { "repo": "WyattBlue/auto-editor", "use": "Corte automático de silêncios no material bruto antes da edição criativa — aplica a silence_rule do editor-playbook", "lang": "python" },
+        { "repo": "FFmpeg/FFmpeg", "use": "Canivete de processamento: reencode, crop 9:16 para shorts, normalização de áudio (loudnorm para -14 LUFS), extração de frames para thumbnail", "lang": "c/cli" }
+      ],
+      "programmatic_video": [
+        { "repo": "remotion-dev/remotion", "use": "Vídeo como código React — intros, motion graphics de dados, templates de shorts com legenda. Padroniza identidade visual sem retrabalho", "lang": "typescript" },
+        { "repo": "redotvideo/revideo", "use": "Alternativa ao Remotion para geração de vídeo parametrizada via código", "lang": "typescript" }
+      ],
+      "orchestration": [
+        { "repo": "n8n-io/n8n", "use": "Orquestrador self-hosted: novo vídeo publicado → dispara transcrição → gera rascunhos de derivados → agenda posts → notifica. Cola todas as etapas", "lang": "typescript" },
+        { "repo": "activepieces/activepieces", "use": "Alternativa open-source ao n8n, mais simples para fluxos lineares", "lang": "typescript" }
+      ],
+      "thumbnails_and_images": [
+        { "repo": "APIs de geração (fal.ai, Replicate) rodando Flux/SDXL", "use": "Executar os prompts do thumbnail-prompt-generator via API para gerar variantes em lote", "lang": "api" }
+      ]
+    },
+    "reference_pipelines": [
+      "Scout automatizado: cron semanal → yt-dlp varre lista de canais → calcula views/inscritos → outliers ≥3x entram na planilha do scout",
+      "Pós-publicação: n8n detecta upload → faster-whisper transcreve → LLM gera rascunhos de derivados (humano retradz e aprova) → agendamento",
+      "Relatório do auditor: YouTube Analytics API → planilha com CTR/retenção vs média do canal → alerta se vídeo novo está fora da faixa em 48h"
+    ],
+    "evaluation_rules": [
+      "Antes de adotar um repo: última release < 6 meses, issues respondidas, licença compatível com uso comercial",
+      "Automação nova entra em paralelo com o processo manual por 2 ciclos antes de substituí-lo",
+      "Toda automação tem dono humano no pipeline — automação órfã degrada em silêncio",
+      "Respeitar ToS do YouTube: metadata via API oficial sempre que possível; nunca automação de engajamento (views, likes, comentários fake)"
+    ],
+    "handoff": "Serve todos os papéis do pipeline. Prioridade de implantação: 1º transcrição, 2º coleta do scout, 3º relatório do auditor, 4º orquestração de derivados"
+  },
+  "acquisition_role": "Reduz o custo operacional por vídeo publicado — automação do mecânico permite manter cadência de aquisição com equipe mínima, e cadência é o que compõe o ativo de canal."
+}

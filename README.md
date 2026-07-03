@@ -231,6 +231,29 @@ Adicione a entrada no `references/index.json` com category `identities`.
 | `color-wellness` | Natural Earth · Clinical Trust · Fitness Energy · Mindful Lavender |
 | `color-creative-agency` | Brutalist Pop · Digital Noir · Vibrant Studio |
 
+### Frameworks — YouTube OS (`frameworks/youtube-ops/`)
+
+Sistema operacional para rodar um canal de YouTube como linha de produção.
+Comece pelo `youtube-ops-pipeline` — ele orquestra os demais papéis.
+
+| ID | Papel |
+|----|-------|
+| `youtube-ops-pipeline` | Raiz do OS: 8 papéis, 6 estágios, cadência, handoffs e kill rules |
+| `youtube-topic-researcher` | Pesquisa de assuntos: outliers, demanda de busca, banco de ideias pontuado |
+| `youtube-reference-scout` | Garimpo de referências multilíngue e decomposição em padrões modeláveis |
+| `youtube-video-director` | Direção: hook 30s, loops abertos, roteiro marcado, briefing de gravação |
+| `youtube-thumbnail-prompt-generator` | Conceito de CTR + prompts prontos para geradores de imagem + A/B |
+| `youtube-seo-packager` | Títulos, descrição, capítulos e localização multilíngue em 3 tiers |
+| `youtube-editor-playbook` | Edição por retenção: ritmo, pattern-interrupts, sound design, QC |
+| `youtube-content-repurposer` | 1 vídeo → shorts, carrossel, post, thread, newsletter |
+| `youtube-channel-auditor` | Métrica ruim → papel responsável; cadências 48h / 7d / mensal |
+| `youtube-automation-stack` | Repos open-source por estágio e o que nunca automatizar |
+
+```bash
+python -m src.query search --category frameworks/youtube-ops
+python -m src.query get youtube-ops-pipeline
+```
+
 ---
 
 ## Instalação

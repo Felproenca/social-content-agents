@@ -1,0 +1,58 @@
+{
+  "id": "youtube-video-director",
+  "type": "framework",
+  "category": "frameworks/youtube-ops",
+  "name": "Direção de Vídeo — Roteiro Estruturado por Retenção",
+  "source_context": "Framework interno MarketingOS. Papel de direção do YouTube OS: transformar ideia empacotada em roteiro estruturado por retenção e briefing de gravação. A direção começa depois do packaging — o roteiro existe para entregar a promessa do título, não o contrário.",
+  "captured_at": "2026-07-03",
+  "updated_at": "2026-07-03",
+  "maturity": "stable",
+  "tags": ["youtube", "direction", "script", "retention", "framework", "storytelling", "video"],
+  "tensions": [
+    "o roteiro serve à promessa do título, não à vontade do criador",
+    "prender atenção é estrutura, não carisma"
+  ],
+  "summary": "Método de direção orientado por retenção: hook de 30s que confirma a promessa do packaging, estrutura em blocos com loops abertos, re-hooks a cada 2–3 minutos e payoff que cumpre tudo que foi prometido. Entrega dois artefatos: roteiro estruturado (com marcação de retenção) e briefing de gravação (shot list, b-roll, tom). Alimenta o estágio 3 do youtube-ops-pipeline.",
+  "use_cases": [
+    "Transformar ideia aprovada em roteiro pronto para gravar",
+    "Diagnosticar por que vídeos perdem audiência nos primeiros 30s",
+    "Padronizar a qualidade narrativa quando mais de uma pessoa roteiriza",
+    "Briefar gravação para que o editor receba material completo"
+  ],
+  "related": ["youtube-ops-pipeline", "youtube-editor-playbook", "youtube-reference-scout", "youtube-seo-packager"],
+  "framework": {
+    "principle": "O espectador decide em 30 segundos se você vai cumprir o que o título prometeu. Todo o resto do vídeo é gerenciamento dessa confiança.",
+    "script_structure": {
+      "hook_0_30s": {
+        "job": "Confirmar a promessa do título + provar que vale ficar",
+        "pattern": "1. Reafirmar a promessa com outras palavras (5s) → 2. Elevar a aposta: por que isso importa mais do que parece (10s) → 3. Abrir um loop: o que será revelado e quando (10s) → 4. Entrar no conteúdo sem enrolação (5s)",
+        "forbidden": ["intro genérica do canal", "pedir like/inscrição antes de entregar valor", "vinheta longa", "recapitular o óbvio"]
+      },
+      "blocks": {
+        "job": "Conteúdo dividido em blocos de 2–4 min, cada um com micro-promessa própria",
+        "pattern": "Cada bloco: afirmação forte → prova/demonstração → transição que abre o próximo loop",
+        "re_hook": "A cada transição de bloco, lembrar o loop principal aberto no hook ('e daqui a pouco, o que muda tudo...')"
+      },
+      "payoff": {
+        "job": "Fechar todos os loops abertos — se prometeu, entregue",
+        "pattern": "Revelação/síntese → o que fazer com isso → ponte para o próximo vídeo (end screen)",
+        "rule": "CTA de inscrição só depois do payoff. O único CTA no meio é para outro vídeo do canal quando genuinamente conectado"
+      }
+    },
+    "retention_markers": "O roteiro é anotado com marcadores para o editor: [HOOK], [LOOP-ABERTO], [RE-HOOK], [PROVA], [PAYOFF], [B-ROLL: descrição], [TEXTO-NA-TELA: conteúdo]. O editor corta guiado por estrutura, não por intuição",
+    "recording_brief": {
+      "shot_list": "Lista de planos: talking head, inserts, demonstrações de tela, b-roll necessário por bloco",
+      "delivery_notes": "Tom por bloco (urgente, didático, confessional), palavras a enfatizar, pausas intencionais",
+      "coverage_rule": "Gravar sempre 2 takes do hook — é o trecho de maior alavancagem do vídeo",
+      "practical": "Checklist técnico: enquadramento, áudio de referência, luz, espaço para texto na tela (headroom)"
+    },
+    "quality_gates": [
+      "O hook entrega a promessa do título? (teste: leia só título + primeiros 30s)",
+      "Cada bloco tem prova, não só afirmação?",
+      "Existe pelo menos um loop aberto do minuto 1 ao payoff?",
+      "Algum trecho pode ser cortado sem perder a promessa? Então corte no roteiro, não na edição"
+    ],
+    "handoff": "Entrega ao editor: roteiro marcado + briefing de gravação + referências de ritmo (do reference-scout). Entrega incompleta = edição adivinhando = retenção sofrendo"
+  },
+  "acquisition_role": "Retenção é o multiplicador da distribuição — vídeos que seguram audiência são recomendados pelo algoritmo, transformando cada produção em canal de aquisição orgânica de longo prazo."
+}

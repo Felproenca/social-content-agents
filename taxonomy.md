@@ -67,6 +67,7 @@ industries/local-services
 competitors/
 frameworks/
 frameworks/acquisition
+frameworks/youtube-ops
 ```
 
 **Regra:** Novas categorias só são criadas quando pelo menos 3 referências

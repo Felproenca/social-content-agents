@@ -138,6 +138,13 @@
       "description": "Como esta referência contribui para aquisição — o que ela remove ou resolve no funil"
     },
 
+    "framework": {
+      "type": "object",
+      "description": "Corpo do framework (obrigatório para type: framework) — estrutura livre. Convenção: declarar a regra central em 'principle' (ou 'rule')",
+      "minProperties": 1,
+      "additionalProperties": true
+    },
+
     "visual": {
       "type": "object",
       "description": "Dados visuais da referência (obrigatório para types: site, visual)",

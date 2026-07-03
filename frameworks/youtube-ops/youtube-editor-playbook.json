@@ -1,0 +1,59 @@
+{
+  "id": "youtube-editor-playbook",
+  "type": "framework",
+  "category": "frameworks/youtube-ops",
+  "name": "Playbook do Editor — Edição Orientada por Retenção",
+  "source_context": "Framework interno MarketingOS. Papel de edição do YouTube OS: transformar material bruto + roteiro marcado em corte final que segura retenção. Define briefing de entrada, gramática de ritmo, padrões de pattern-interrupt e checklist de QC antes da entrega.",
+  "captured_at": "2026-07-03",
+  "updated_at": "2026-07-03",
+  "maturity": "stable",
+  "tags": ["youtube", "editing", "retention", "pacing", "framework", "video", "post-production"],
+  "tensions": [
+    "o melhor corte é o que ninguém percebe que existiu",
+    "edição serve à estrutura do roteiro, não ao virtuosismo do editor"
+  ],
+  "summary": "Gramática de edição orientada por retenção: cortar guiado pelos marcadores do roteiro ([HOOK], [RE-HOOK], [B-ROLL]), pattern-interrupt a cada 20–40s (corte de enquadramento, texto na tela, b-roll, zoom), sound design funcional e regras de ritmo por seção. Inclui briefing mínimo de entrada (não editar sem roteiro marcado) e checklist de QC que fecha o estágio 4 do pipeline.",
+  "use_cases": [
+    "Onboarding de editor novo com padrão de qualidade explícito",
+    "Padronizar ritmo entre vídeos quando há múltiplos editores",
+    "Diagnosticar quedas de retenção causadas por edição (vs roteiro)",
+    "Definir o que automatizar na edição (cortes de silêncio, legendas) e o que não"
+  ],
+  "related": ["youtube-video-director", "youtube-ops-pipeline", "youtube-automation-stack", "youtube-channel-auditor"],
+  "framework": {
+    "principle": "Retenção se perde em segundos específicos, não em média. Edite para eliminar os segundos que dão desculpa para sair.",
+    "input_contract": {
+      "required": ["roteiro com marcadores ([HOOK], [RE-HOOK], [B-ROLL], [TEXTO-NA-TELA])", "material bruto organizado por bloco", "referências de ritmo do reference-scout", "título + thumbnail aprovados (o corte deve pagar a promessa)"],
+      "rule": "Material sem roteiro marcado volta para a direção. Editor que adivinha estrutura produz retenção aleatória"
+    },
+    "pacing_grammar": {
+      "hook_0_30s": "Ritmo máximo: corte seco a cada 2–4s, zero respiro, texto na tela reforçando a promessa. Remover TODA hesitação e silêncio",
+      "body": "Pattern-interrupt a cada 20–40s: alternar entre corte de enquadramento (punch-in 10–20%), b-roll, texto na tela, gráfico ou mudança de fundo sonoro. Nunca dois interrupts iguais em sequência",
+      "payoff": "Desacelerar: menos cortes, mais presença — a revelação precisa de peso. Acelerar de novo na ponte para o próximo vídeo",
+      "silence_rule": "Cortar silêncios > 0.4s no hook, > 0.8s no corpo (automatizável — ver youtube-automation-stack). Preservar pausas intencionais marcadas no roteiro"
+    },
+    "visual_toolkit": {
+      "text_on_screen": "Só palavras-chave (2–5 palavras), nunca transcrição. Uma fonte, duas variações de peso, posição consistente",
+      "b_roll": "Cobre o QUE está sendo dito, não decora. B-roll genérico de banco de imagem sinaliza preguiça — preferir screen recording, demonstração real ou motion simples",
+      "zoom_punch": "Punch-in em afirmações fortes, punch-out em contexto. Máximo 1 movimento por frase",
+      "captions": "Legendas queimadas em shorts sempre; no vídeo longo, legendas por arquivo (não queimadas) para permitir tradução"
+    },
+    "sound_design": {
+      "music": "Música de fundo -18 a -24 LUFS abaixo da voz, mudando por seção (hook, corpo, payoff) — a mudança de música é um pattern-interrupt grátis",
+      "sfx": "Efeitos pontuais em transições e revelações. Regra: se remover o SFX e nada faltar, remova",
+      "voice": "Voz normalizada -14 LUFS integrado, de-esser e gate leve. Áudio ruim mata retenção mais rápido que imagem ruim"
+    },
+    "qc_checklist": [
+      "Primeiros 30s: alguma hesitação, silêncio ou frame morto sobrou?",
+      "Existe pattern-interrupt a cada 40s no corpo inteiro?",
+      "Todos os marcadores do roteiro foram executados?",
+      "O corte paga a promessa do título e da thumbnail?",
+      "Áudio: voz consistente, música não compete, sem clipping",
+      "Legendas revisadas e sincronizadas",
+      "End screen com espaço limpo nos 20s finais",
+      "Exportação: 4K ou 1080p, bitrate alto, thumbnail NÃO queimada no vídeo"
+    ],
+    "handoff": "Entrega corte final + arquivo de legendas + versões derivadas marcadas (timestamps dos melhores momentos para o repurposer). Recebe do auditor: leitura de retenção do vídeo anterior com timestamps das quedas"
+  },
+  "acquisition_role": "Edição disciplinada converte watch time em distribuição algorítmica — cada ponto de retenção ganho é alcance orgânico que não precisa ser comprado."
+}
