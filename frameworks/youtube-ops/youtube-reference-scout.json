@@ -1,0 +1,52 @@
+{
+  "id": "youtube-reference-scout",
+  "type": "framework",
+  "category": "frameworks/youtube-ops",
+  "name": "Scout de Referências — Modelagem Multilíngue",
+  "source_context": "Framework interno MarketingOS. Papel de garimpo do YouTube OS: encontrar vídeos e canais outliers em QUALQUER língua e decompor o que funciona em padrões modeláveis. A maior vantagem competitiva de um canal é importar formatos validados em mercados que a concorrência local não lê.",
+  "captured_at": "2026-07-03",
+  "updated_at": "2026-07-03",
+  "maturity": "stable",
+  "tags": ["youtube", "references", "multilingual", "modeling", "framework", "research", "packaging"],
+  "tensions": [
+    "copiar a estrutura, nunca o conteúdo",
+    "o formato que vai explodir no seu mercado já explodiu em outro idioma"
+  ],
+  "summary": "Método de garimpo multilíngue: traduzir o termo do nicho para 6+ idiomas, buscar outliers em cada mercado, e decompor cada referência em camadas modeláveis — packaging, estrutura de retenção, ritmo de edição e formato. O que se importa é o padrão, nunca o conteúdo. Mantém uma planilha de modelagem que alimenta pesquisador, diretor e thumbnail generator.",
+  "use_cases": [
+    "Encontrar formatos validados fora do seu idioma antes dos concorrentes locais",
+    "Montar moodboard de thumbnails vencedoras do nicho global",
+    "Decompor um vídeo outlier em estrutura replicável (hook, blocos, payoff)",
+    "Renovar o repertório do canal quando os formatos atuais saturam"
+  ],
+  "related": ["youtube-topic-researcher", "youtube-video-director", "youtube-thumbnail-prompt-generator"],
+  "framework": {
+    "principle": "Mercados falam línguas diferentes mas respondem aos mesmos gatilhos. Formato validado viaja; conteúdo copiado não.",
+    "search_protocol": {
+      "step_1": "Traduzir o termo-raiz do nicho para: inglês, espanhol, hindi, japonês, alemão, francês, coreano (mínimo). Usar tradutor + verificar como nativos do nicho realmente falam (gíria > dicionário)",
+      "step_2": "Buscar no YouTube com filtro por idioma/região (parâmetro gl/hl ou VPN) — ordenar por view count e por upload recente",
+      "step_3": "Para cada resultado, calcular razão views/inscritos do canal. Registrar só outliers ≥ 3x",
+      "step_4": "Salvar: URL, título original, título traduzido, screenshot da thumbnail, views, inscritos, data, idioma",
+      "tools_hint": "yt-dlp extrai metadata em lote; ver youtube-automation-stack"
+    },
+    "decomposition_layers": {
+      "packaging": "O que o título promete? Que emoção a thumbnail dispara? Qual a relação título↔thumbnail (complemento, nunca repetição)?",
+      "structure": "Timestamp do hook, promessa aberta, blocos de conteúdo, re-hooks, payoff. Mapear minuto a minuto nos 3 primeiros minutos",
+      "editing_rhythm": "Frequência de cortes, uso de b-roll, texto na tela, sound design, mudanças de enquadramento",
+      "format": "O contêiner reutilizável: 'reagir a X', 'testei Y por 30 dias', 'ranking de Z', 'documentário de W'"
+    },
+    "modeling_sheet": {
+      "columns": ["ref_url", "idioma", "views/subs", "formato", "promessa do título", "conceito da thumb", "estrutura (resumo)", "o que importar", "o que NUNCA copiar"],
+      "rule": "Coluna 'o que NUNCA copiar' é obrigatória — roteiro literal, identidade visual do canal, piadas e casos pessoais ficam de fora"
+    },
+    "adaptation_rules": [
+      "Importar o formato + a estrutura de retenção + o conceito de packaging",
+      "Recriar 100% do conteúdo com casos, dados e voz do próprio canal",
+      "Adaptar referências culturais — o gatilho é universal, o exemplo é local",
+      "Registrar a origem na planilha: modelagem rastreável não vira plágio acidental"
+    ],
+    "monthly_ritual": "Uma sessão de garimpo profundo por mês: 2h, mínimo 3 idiomas, meta de 10 outliers novos decompostos na planilha",
+    "handoff": "Referências decompostas vão para: topic_researcher (evidência de demanda), video_director (estrutura), thumbnail_generator (moodboard)"
+  },
+  "acquisition_role": "Reduz risco criativo importando formatos já validados em outros mercados — o canal testa hipóteses que já venceram em outro idioma, aumentando a taxa de acerto por vídeo publicado."
+}

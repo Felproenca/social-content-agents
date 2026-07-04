@@ -1,0 +1,61 @@
+{
+  "id": "youtube-channel-auditor",
+  "type": "framework",
+  "category": "frameworks/youtube-ops",
+  "name": "Auditor do Canal — Métrica Ruim Aponta Papel",
+  "source_context": "Framework interno MarketingOS. Papel de auditoria do YouTube OS: ler as métricas certas na cadência certa e converter cada diagnóstico em ajuste atribuído a um papel do pipeline. Fecha o loop do sistema — sem auditor, o pipeline produz sem aprender.",
+  "captured_at": "2026-07-03",
+  "updated_at": "2026-07-03",
+  "maturity": "stable",
+  "tags": ["youtube", "audit", "analytics", "metrics", "framework", "retention", "diagnostic"],
+  "tensions": [
+    "auditoria que termina em nome de responsável, não em relatório",
+    "views são vaidade — a métrica certa depende do estágio do funil",
+    "vídeo é experimento: sem hipótese registrada, não há aprendizado"
+  ],
+  "summary": "Sistema de auditoria em três cadências (48h, 7 dias, mensal) com árvore de diagnóstico: cada métrica fora da faixa aponta para o papel do pipeline que corrige (CTR baixo → packaging; queda no hook → direção; queda no corpo → edição; impressões baixas → pesquisa). Todo vídeo publica com hipótese registrada e recebe veredito em 7 dias: escalar, iterar ou aposentar o formato.",
+  "use_cases": [
+    "Rotina semanal de leitura de métricas com ação atribuída",
+    "Diagnosticar se o problema do canal é packaging, conteúdo ou tema",
+    "Auditoria mensal completa de canal (próprio ou de cliente)",
+    "Decidir com critério quando aposentar um formato"
+  ],
+  "related": ["youtube-ops-pipeline", "youtube-thumbnail-prompt-generator", "youtube-video-director", "youtube-editor-playbook"],
+  "framework": {
+    "principle": "O algoritmo não esconde nada: CTR diz se o packaging vende, retenção diz se o vídeo paga, impressões dizem se o tema interessa. Cada número ruim tem um dono.",
+    "metrics_that_matter": {
+      "ctr": "Taxa de cliques por impressão. Ler sempre CONTRA a média do próprio canal por fonte de tráfego (browse, busca e sugeridos têm CTRs naturalmente diferentes)",
+      "intro_retention": "% da audiência aos 30s — mede o hook",
+      "avd_apv": "Duração média de exibição e % média assistida — mede o corpo",
+      "retention_dips": "Timestamps exatos das quedas na curva — mede edição e estrutura",
+      "impressions": "Quanto o YouTube está disposto a testar o vídeo — mede tema + histórico do canal",
+      "subs_per_video": "Inscritos ganhos por vídeo — mede conexão além do clique",
+      "acquisition_events": "Cliques no CTA, leads, conversas iniciadas — a métrica final do MarketingOS"
+    },
+    "diagnostic_tree": [
+      { "symptom": "Impressões baixas desde o início", "read": "O YouTube não achou público para testar", "owner": "topic_researcher", "action": "Rever evidência de demanda; tema pode não ter audiência" },
+      { "symptom": "Impressões OK, CTR abaixo da média do canal", "read": "Packaging não vende", "owner": "seo_packager + thumbnail_generator", "action": "Trocar thumbnail (teste A/B) e/ou título nas primeiras 48h" },
+      { "symptom": "CTR OK, queda forte antes de 30s", "read": "Hook não paga a promessa do título", "owner": "video_director", "action": "Reestruturar padrão de hook nos próximos roteiros" },
+      { "symptom": "Hook OK, quedas pontuais no corpo", "read": "Segmentos específicos expulsam audiência", "owner": "editor + video_director", "action": "Ler timestamps das quedas; encurtar/cortar padrões equivalentes" },
+      { "symptom": "Retenção OK, poucos inscritos", "read": "Vídeo entrega mas não cria vínculo", "owner": "video_director", "action": "Payoff + ponte para próximo vídeo; consistência de formato" },
+      { "symptom": "Métricas OK, aquisição zero", "read": "Funil desconectado do conteúdo", "owner": "seo_packager", "action": "Rever CTA, descrição e coerência entre tema e oferta" }
+    ],
+    "cadences": {
+      "48h": "Por vídeo novo: CTR vs média + retenção 30s. Única janela onde trocar thumbnail/título ainda muda o destino do vídeo",
+      "7d": "Veredito do vídeo contra a hipótese registrada no packaging: escalar (fazer mais), iterar (ajustar 1 variável) ou marcar o formato",
+      "monthly": [
+        "Curvas de retenção dos 4 vídeos do mês sobrepostas — padrões de queda recorrentes",
+        "Top/bottom 20% por CTR — o que os vencedores de packaging têm em comum",
+        "Fontes de tráfego: o canal vive de browse, busca ou sugeridos? A estratégia muda conforme",
+        "Funil de aquisição: views → CTA → lead → conversa. Onde vaza?",
+        "Kill review: formatos com 3 vídeos abaixo da mediana são aposentados"
+      ]
+    },
+    "experiment_log": {
+      "rule": "Todo vídeo entra no log com: hipótese (do packaging), variável principal testada, resultado em 7d, decisão. Sem log, o canal repete erros com confiança",
+      "format": "vídeo | hipótese | CTR esperado/real | retenção 30s | veredito | ação atribuída a papel"
+    },
+    "handoff": "Sexta-feira: relatório de 1 página — 3 números, 1 diagnóstico principal, ações atribuídas por papel. Mensal: auditoria completa alimenta a seleção de ideias do pesquisador"
+  },
+  "acquisition_role": "Converte analytics em decisão de aquisição: garante que o canal otimiza para conversas e leads gerados, não para vaidade de views, e que cada ciclo do pipeline aprende com o anterior."
+}

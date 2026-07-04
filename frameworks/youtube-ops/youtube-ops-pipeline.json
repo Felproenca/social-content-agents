@@ -1,0 +1,135 @@
+{
+  "id": "youtube-ops-pipeline",
+  "type": "framework",
+  "category": "frameworks/youtube-ops",
+  "name": "YouTube OS — Pipeline de Operação do Canal",
+  "source_context": "Framework interno MarketingOS. Sistema operacional para rodar um canal de YouTube como linha de produção: papéis definidos, handoffs explícitos, cadência semanal e loop de auditoria. É o arquivo raiz da camada frameworks/youtube-ops — cada papel tem seu próprio framework detalhado.",
+  "captured_at": "2026-07-03",
+  "updated_at": "2026-07-03",
+  "maturity": "stable",
+  "tags": ["youtube", "pipeline", "operations", "framework", "content", "orchestration", "video"],
+  "tensions": [
+    "canal criativo operado como fábrica — sem matar a criatividade",
+    "packaging decidido antes da produção, não depois",
+    "cada vídeo é um experimento com hipótese, não uma aposta"
+  ],
+  "summary": "O sistema operacional do canal. Sete papéis (pesquisador, scout de referências, diretor, editor, empacotador SEO, repurposer, auditor) encadeados em seis estágios com handoffs explícitos. Regra central: nenhum vídeo entra em produção sem packaging aprovado (título + thumbnail + hipótese). O auditor fecha o loop — cada métrica ruim aponta para o papel que corrige.",
+  "use_cases": [
+    "Estruturar a operação de um canal novo do zero",
+    "Diagnosticar onde uma operação existente trava (qual estágio, qual papel)",
+    "Onboarding de editor, roteirista ou gestor de canal",
+    "Transformar um canal de esforço artesanal em sistema com cadência"
+  ],
+  "related": [
+    "youtube-topic-researcher",
+    "youtube-reference-scout",
+    "youtube-video-director",
+    "youtube-thumbnail-prompt-generator",
+    "youtube-seo-packager",
+    "youtube-editor-playbook",
+    "youtube-content-repurposer",
+    "youtube-channel-auditor",
+    "youtube-automation-stack"
+  ],
+  "framework": {
+    "principle": "O vídeo é a última etapa, não a primeira. Ideia validada → packaging aprovado → só então produção.",
+    "roles": {
+      "topic_researcher": {
+        "framework_ref": "youtube-topic-researcher",
+        "delivers": "Banco de ideias pontuadas (demanda × diferenciação × capacidade)"
+      },
+      "reference_scout": {
+        "framework_ref": "youtube-reference-scout",
+        "delivers": "Referências de outliers em qualquer língua, decompostas em padrões modeláveis"
+      },
+      "video_director": {
+        "framework_ref": "youtube-video-director",
+        "delivers": "Roteiro estruturado por retenção + briefing de gravação"
+      },
+      "seo_packager": {
+        "framework_ref": "youtube-seo-packager",
+        "delivers": "Título, descrição, tags, capítulos e metadata multilíngue"
+      },
+      "thumbnail_generator": {
+        "framework_ref": "youtube-thumbnail-prompt-generator",
+        "delivers": "Prompts de thumbnail prontos para gerador de imagem + variantes A/B"
+      },
+      "editor": {
+        "framework_ref": "youtube-editor-playbook",
+        "delivers": "Corte final aprovado no checklist de QC de retenção"
+      },
+      "repurposer": {
+        "framework_ref": "youtube-content-repurposer",
+        "delivers": "Shorts, carrosséis, posts e newsletter derivados de cada vídeo"
+      },
+      "auditor": {
+        "framework_ref": "youtube-channel-auditor",
+        "delivers": "Diagnóstico semanal: métrica ruim → papel responsável → ajuste"
+      }
+    },
+    "stages": [
+      {
+        "n": 1,
+        "stage": "Pesquisa",
+        "owner": "topic_researcher + reference_scout",
+        "output": "3–5 ideias pontuadas com referências de modelagem anexadas",
+        "definition_of_done": "Cada ideia tem prova de demanda (outlier ou busca) e ângulo diferenciado"
+      },
+      {
+        "n": 2,
+        "stage": "Packaging",
+        "owner": "seo_packager + thumbnail_generator",
+        "output": "Título + conceito de thumbnail + hipótese de CTR, ANTES do roteiro",
+        "definition_of_done": "Packaging aprovado. Se não dá pra empacotar bem, a ideia volta pra pesquisa"
+      },
+      {
+        "n": 3,
+        "stage": "Direção",
+        "owner": "video_director",
+        "output": "Roteiro com hook, re-hooks e payoff + briefing de gravação",
+        "definition_of_done": "Hook entrega a promessa do título nos primeiros 30s"
+      },
+      {
+        "n": 4,
+        "stage": "Produção e edição",
+        "owner": "editor",
+        "output": "Corte final",
+        "definition_of_done": "Checklist de QC do editor-playbook 100% verificado"
+      },
+      {
+        "n": 5,
+        "stage": "Publicação e derivação",
+        "owner": "seo_packager + repurposer",
+        "output": "Vídeo publicado com metadata completa + pacote de derivados agendado",
+        "definition_of_done": "Metadata multilíngue no ar; mínimo 3 derivados agendados"
+      },
+      {
+        "n": 6,
+        "stage": "Auditoria",
+        "owner": "auditor",
+        "output": "Leitura de CTR/retenção em 48h e 7 dias → ajustes atribuídos a papéis",
+        "definition_of_done": "Cada vídeo tem veredito: escalar, iterar ou abandonar o formato"
+      }
+    ],
+    "cadence": {
+      "weekly": [
+        "seg — revisão do banco de ideias + seleção da semana (pesquisador)",
+        "ter — packaging batch: títulos e thumbnails das próximas 2 semanas",
+        "qua/qui — gravação e edição",
+        "sex — publicação + repurposing + leitura de métricas da semana anterior"
+      ],
+      "monthly": [
+        "auditoria completa do canal (auditor)",
+        "revisão de referências: o que os outliers do nicho fizeram este mês (scout)",
+        "poda do banco de ideias: matar ideias sem demanda comprovada"
+      ]
+    },
+    "handoff_rule": "Todo handoff é um artefato escrito (doc, JSON ou card), nunca uma conversa. Se não está escrito, o estágio não terminou.",
+    "kill_rules": [
+      "Ideia sem prova de demanda não entra em packaging",
+      "Packaging reprovado mata o vídeo antes de custar produção",
+      "Formato com 3 vídeos abaixo da mediana do canal é aposentado"
+    ]
+  },
+  "acquisition_role": "YouTube como ativo de aquisição composto: cada vídeo é um vendedor permanente indexado por busca e recomendação. O pipeline garante previsibilidade de output — aquisição por conteúdo só funciona com cadência sustentada."
+}

@@ -2,23 +2,23 @@
   "$schema": "./index.schema.json",
   "version": "2.0",
   "description": "Índice de todas as referências do MarketingOS. Carregue este arquivo primeiro — é a memória curta do sistema. Depois abra os arquivos completos para memória profunda.",
-  "updated_at": "2026-06-12",
+  "updated_at": "2026-07-03",
   "stats": {
-    "total": 45,
+    "total": 54,
     "by_type": {
-      "site": 10,
+      "site": 11,
       "copy": 1,
       "motion": 15,
       "visual": 8,
       "color-system": 0,
       "industry": 2,
       "competitor": 4,
-      "framework": 3
+      "framework": 13
     },
     "by_maturity": {
       "seed": 0,
       "growing": 0,
-      "stable": 45,
+      "stable": 54,
       "outdated": 0,
       "deprecated": 0
     }
@@ -63,6 +63,137 @@
       "updated_at": "2026-06-11",
       "path": "frameworks/acquisition/bottleneck-map.json",
       "description": "5 gargalos (posicionamento, confiança, conversão, demanda, previsibilidade) com sintomas e intervenções."
+    },
+
+    {
+      "id": "youtube-ops-pipeline",
+      "type": "framework",
+      "category": "frameworks/youtube-ops",
+      "name": "YouTube OS — Pipeline de Operação do Canal",
+      "maturity": "stable",
+      "tags": ["youtube", "pipeline", "operations", "framework", "content", "orchestration", "video"],
+      "tensions": ["canal criativo operado como fábrica — sem matar a criatividade", "packaging decidido antes da produção, não depois"],
+      "captured_at": "2026-07-03",
+      "updated_at": "2026-07-03",
+      "path": "frameworks/youtube-ops/youtube-ops-pipeline.json",
+      "description": "Arquivo raiz do YouTube OS: 8 papéis, 6 estágios, cadência semanal, handoffs e kill rules."
+    },
+    {
+      "id": "youtube-topic-researcher",
+      "type": "framework",
+      "category": "frameworks/youtube-ops",
+      "name": "Pesquisador de Assuntos — Demanda Antes de Produção",
+      "maturity": "stable",
+      "tags": ["youtube", "research", "topics", "demand", "framework", "outlier", "ideation"],
+      "tensions": ["a ideia não é sua — é do público, você só a encontra", "outlier alheio vale mais que intuição própria"],
+      "captured_at": "2026-07-03",
+      "updated_at": "2026-07-03",
+      "path": "frameworks/youtube-ops/youtube-topic-researcher.json",
+      "description": "Outliers (views/inscritos ≥3x), demanda de busca e banco de ideias com score demanda × diferenciação × capacidade."
+    },
+    {
+      "id": "youtube-reference-scout",
+      "type": "framework",
+      "category": "frameworks/youtube-ops",
+      "name": "Scout de Referências — Modelagem Multilíngue",
+      "maturity": "stable",
+      "tags": ["youtube", "references", "multilingual", "modeling", "framework", "research", "packaging"],
+      "tensions": ["copiar a estrutura, nunca o conteúdo", "o formato que vai explodir no seu mercado já explodiu em outro idioma"],
+      "captured_at": "2026-07-03",
+      "updated_at": "2026-07-03",
+      "path": "frameworks/youtube-ops/youtube-reference-scout.json",
+      "description": "Garimpo de outliers em 6+ idiomas e decomposição em camadas modeláveis: packaging, estrutura, ritmo, formato."
+    },
+    {
+      "id": "youtube-video-director",
+      "type": "framework",
+      "category": "frameworks/youtube-ops",
+      "name": "Direção de Vídeo — Roteiro Estruturado por Retenção",
+      "maturity": "stable",
+      "tags": ["youtube", "direction", "script", "retention", "framework", "storytelling", "video"],
+      "tensions": ["o roteiro serve à promessa do título, não à vontade do criador", "prender atenção é estrutura, não carisma"],
+      "captured_at": "2026-07-03",
+      "updated_at": "2026-07-03",
+      "path": "frameworks/youtube-ops/youtube-video-director.json",
+      "description": "Hook 30s, blocos com loops abertos, re-hooks, payoff. Roteiro marcado para o editor + briefing de gravação."
+    },
+    {
+      "id": "youtube-thumbnail-prompt-generator",
+      "type": "framework",
+      "category": "frameworks/youtube-ops",
+      "name": "Gerador de Prompt de Thumbnail — CTR por Design",
+      "maturity": "stable",
+      "tags": ["youtube", "thumbnail", "prompt", "ctr", "framework", "ai-image", "packaging", "visual"],
+      "tensions": ["a thumbnail vende o clique, o vídeo paga a promessa", "legível a 120 pixels ou não existe"],
+      "captured_at": "2026-07-03",
+      "updated_at": "2026-07-03",
+      "path": "frameworks/youtube-ops/youtube-thumbnail-prompt-generator.json",
+      "description": "Regras de CTR + template de prompt parametrizado (Midjourney, Ideogram, Flux) + variantes A/B por eixo."
+    },
+    {
+      "id": "youtube-seo-packager",
+      "type": "framework",
+      "category": "frameworks/youtube-ops",
+      "name": "SEO e Packaging — Título, Metadata e Multilíngue",
+      "maturity": "stable",
+      "tags": ["youtube", "seo", "title", "metadata", "multilingual", "framework", "packaging", "search"],
+      "tensions": ["título escrito antes do vídeo existir", "um vídeo, todos os idiomas — localizar é distribuição grátis"],
+      "captured_at": "2026-07-03",
+      "updated_at": "2026-07-03",
+      "path": "frameworks/youtube-ops/youtube-seo-packager.json",
+      "description": "6 fórmulas de título, descrição em 3 camadas, capítulos-promessa e protocolo de localização em 3 tiers."
+    },
+    {
+      "id": "youtube-editor-playbook",
+      "type": "framework",
+      "category": "frameworks/youtube-ops",
+      "name": "Playbook do Editor — Edição Orientada por Retenção",
+      "maturity": "stable",
+      "tags": ["youtube", "editing", "retention", "pacing", "framework", "video", "post-production"],
+      "tensions": ["o melhor corte é o que ninguém percebe que existiu", "edição serve à estrutura do roteiro, não ao virtuosismo do editor"],
+      "captured_at": "2026-07-03",
+      "updated_at": "2026-07-03",
+      "path": "frameworks/youtube-ops/youtube-editor-playbook.json",
+      "description": "Gramática de ritmo por seção, pattern-interrupt a cada 20–40s, sound design funcional e checklist de QC."
+    },
+    {
+      "id": "youtube-content-repurposer",
+      "type": "framework",
+      "category": "frameworks/youtube-ops",
+      "name": "Repurposer — Um Vídeo, Muitos Formatos",
+      "maturity": "stable",
+      "tags": ["youtube", "repurposing", "shorts", "formats", "framework", "distribution", "content"],
+      "tensions": ["derivar não é recortar — cada formato tem gramática própria", "o derivado existe para trazer gente ao ativo principal"],
+      "captured_at": "2026-07-03",
+      "updated_at": "2026-07-03",
+      "path": "frameworks/youtube-ops/youtube-content-repurposer.json",
+      "description": "Cada vídeo gera 3 shorts, carrossel, post, thread e newsletter — com regra de retradução por formato."
+    },
+    {
+      "id": "youtube-channel-auditor",
+      "type": "framework",
+      "category": "frameworks/youtube-ops",
+      "name": "Auditor do Canal — Métrica Ruim Aponta Papel",
+      "maturity": "stable",
+      "tags": ["youtube", "audit", "analytics", "metrics", "framework", "retention", "diagnostic"],
+      "tensions": ["auditoria que termina em nome de responsável, não em relatório", "vídeo é experimento: sem hipótese registrada, não há aprendizado"],
+      "captured_at": "2026-07-03",
+      "updated_at": "2026-07-03",
+      "path": "frameworks/youtube-ops/youtube-channel-auditor.json",
+      "description": "Árvore de diagnóstico métrica → papel responsável, cadências 48h/7d/mensal e log de experimentos."
+    },
+    {
+      "id": "youtube-automation-stack",
+      "type": "framework",
+      "category": "frameworks/youtube-ops",
+      "name": "Stack de Automação — Repositórios e Ferramentas",
+      "maturity": "stable",
+      "tags": ["youtube", "automation", "open-source", "tools", "framework", "api", "workflow"],
+      "tensions": ["automatizar o mecânico para proteger o criativo", "a automação certa remove horas, a errada remove qualidade"],
+      "captured_at": "2026-07-03",
+      "updated_at": "2026-07-03",
+      "path": "frameworks/youtube-ops/youtube-automation-stack.json",
+      "description": "Repos curados por estágio (yt-dlp, faster-whisper, auto-editor, ffmpeg, Remotion, n8n) e o que nunca automatizar."
     },
 
     {

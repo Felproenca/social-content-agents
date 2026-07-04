@@ -1,0 +1,66 @@
+{
+  "id": "youtube-thumbnail-prompt-generator",
+  "type": "framework",
+  "category": "frameworks/youtube-ops",
+  "name": "Gerador de Prompt de Thumbnail — CTR por Design",
+  "source_context": "Framework interno MarketingOS. Papel de packaging visual do YouTube OS: transformar conceito de vídeo em prompts prontos para geradores de imagem (Midjourney, DALL·E, Ideogram, Flux) e briefing para designer humano. Princípios de CTR primeiro, prompt depois.",
+  "captured_at": "2026-07-03",
+  "updated_at": "2026-07-03",
+  "maturity": "stable",
+  "tags": ["youtube", "thumbnail", "prompt", "ctr", "framework", "ai-image", "packaging", "visual"],
+  "tensions": [
+    "a thumbnail vende o clique, o vídeo paga a promessa",
+    "legível a 120 pixels ou não existe",
+    "curiosidade que a thumbnail abre e só o vídeo fecha"
+  ],
+  "summary": "Sistema em duas camadas: (1) conceito de CTR — emoção dominante, no máximo 3 elementos visuais, contraste alto, relação de complemento com o título; (2) template de prompt parametrizado para geradores de imagem, com variantes A/B por eixo (emoção, composição, cor). Toda thumbnail nasce como hipótese testável, nunca como decoração. Alimenta o estágio 2 (packaging) do youtube-ops-pipeline.",
+  "use_cases": [
+    "Gerar 3 conceitos de thumbnail antes de roteirizar o vídeo",
+    "Produzir prompts prontos para Midjourney/Ideogram/Flux a partir do conceito",
+    "Briefar designer humano com vocabulário preciso de composição",
+    "Criar variantes A/B para o teste nativo de thumbnails do YouTube"
+  ],
+  "related": ["youtube-ops-pipeline", "youtube-seo-packager", "youtube-reference-scout", "youtube-channel-auditor"],
+  "framework": {
+    "principle": "Thumbnail não descreve o vídeo — abre uma pergunta que só o clique responde. Título e thumbnail se complementam; se dizem a mesma coisa, um dos dois está desperdiçado.",
+    "ctr_rules": [
+      "Máximo 3 elementos visuais (rosto, objeto, texto). Cada elemento a mais divide a atenção",
+      "Uma emoção dominante e legível: choque, curiosidade, desejo, medo, conquista",
+      "Contraste alto entre sujeito e fundo — testar em escala de cinza",
+      "Texto: no máximo 3 palavras, nunca repetindo o título",
+      "Legibilidade a 120px de largura (tamanho real no feed mobile)",
+      "Rosto humano com emoção clara aumenta CTR na maioria dos nichos — mas verificar no moodboard do scout",
+      "Consistência de identidade: o inscrito reconhece o canal antes de ler o nome"
+    ],
+    "concept_first": {
+      "inputs": ["título aprovado", "promessa do vídeo", "emoção-alvo", "moodboard de outliers do reference-scout"],
+      "output": "1 frase por conceito: '[sujeito] + [emoção] + [elemento de contexto] + [o que fica em aberto]'",
+      "example": "Fundador olhando incrédulo para gráfico despencando + post-it 'era óbvio' — o que ele não viu?"
+    },
+    "prompt_template": {
+      "structure": "[ESTILO] + [SUJEITO com EMOÇÃO] + [AÇÃO/POSE] + [ELEMENTO DE CONTEXTO] + [FUNDO] + [ILUMINAÇÃO] + [COMPOSIÇÃO/CROP] + [PARÂMETROS TÉCNICOS]",
+      "base": "YouTube thumbnail, {estilo: hyperrealistic photo | 3D render | bold flat illustration}, {sujeito} with exaggerated {emoção} expression, {ação}, {elemento de contexto}, {fundo: solid high-contrast color | dramatic scene}, dramatic rim lighting, close-up framing with space for text on the {left|right}, high contrast, vibrant saturated colors, sharp focus, 16:9",
+      "negative_prompt": "cluttered background, small details, low contrast, more than 3 focal elements, tiny text, watermark",
+      "per_tool_notes": {
+        "midjourney": "Acrescentar --ar 16:9 --stylize 250. Emoções exageradas respondem bem a 'caricature-level expression'",
+        "ideogram": "Melhor opção quando o texto faz parte da imagem — declarar o texto entre aspas no prompt",
+        "dalle_flux": "Descrever composição espacialmente ('subject on right third, empty space on left'). Gerar texto separado e aplicar em edição",
+        "human_designer": "Enviar o conceito + moodboard + regra dos 3 elementos. O prompt vira briefing, não ordem"
+      }
+    },
+    "ab_variants": {
+      "rule": "Sempre gerar 3 variantes mudando UM eixo por vez — senão o teste não ensina nada",
+      "axes": ["emoção (choque vs curiosidade)", "composição (close no rosto vs cena)", "cor de fundo (quente vs fria)"],
+      "test": "Usar o teste A/B nativo do YouTube (Test & Compare) com 3 thumbnails; deixar rodar até significância, não até ansiedade"
+    },
+    "qc_checklist": [
+      "Reduzida a 120px: o sujeito e a emoção continuam legíveis?",
+      "Em escala de cinza: o contraste sobrevive?",
+      "Ao lado das thumbnails dos concorrentes no mesmo termo: destaca ou some?",
+      "Título + thumbnail juntos: complementam ou repetem?",
+      "A promessa visual é paga pelo vídeo? (clickbait não pago destrói retenção e confiança)"
+    ],
+    "handoff": "Entrega ao pipeline: 3 conceitos + prompts prontos + variantes A/B. Ao auditor: hipótese de CTR registrada para leitura pós-publicação"
+  },
+  "acquisition_role": "CTR é a porta de entrada de toda aquisição via YouTube — packaging visual disciplinado multiplica impressões convertidas em views sem custo adicional de produção."
+}

@@ -1,0 +1,67 @@
+{
+  "id": "youtube-seo-packager",
+  "type": "framework",
+  "category": "frameworks/youtube-ops",
+  "name": "SEO e Packaging — Título, Metadata e Multilíngue",
+  "source_context": "Framework interno MarketingOS. Papel de empacotamento do YouTube OS: títulos que vendem o clique, metadata que alimenta busca e recomendação, e localização multilíngue (títulos, descrições, legendas e áudio dublado). Packaging decidido ANTES da produção.",
+  "captured_at": "2026-07-03",
+  "updated_at": "2026-07-03",
+  "maturity": "stable",
+  "tags": ["youtube", "seo", "title", "metadata", "multilingual", "framework", "packaging", "search"],
+  "tensions": [
+    "título escrito antes do vídeo existir",
+    "SEO que serve ao humano primeiro, ao algoritmo por consequência",
+    "um vídeo, todos os idiomas — localizar é distribuição grátis"
+  ],
+  "summary": "Sistema de packaging textual: fórmulas de título testáveis, descrição em 3 camadas (gancho, contexto, links), tags e capítulos funcionais, e protocolo de localização multilíngue com títulos/descrições/legendas por idioma e trilha de áudio dublada quando o nicho justifica. Regra central: o título é escrito no estágio 2 do pipeline — se a ideia não gera título forte, não vira vídeo.",
+  "use_cases": [
+    "Escrever e ranquear 5 títulos candidatos antes de aprovar produção",
+    "Padronizar descrição, tags e capítulos de todo upload",
+    "Expandir alcance publicando metadata localizada em 3+ idiomas",
+    "Decidir quando investir em dublagem multi-áudio"
+  ],
+  "related": ["youtube-ops-pipeline", "youtube-thumbnail-prompt-generator", "youtube-topic-researcher", "youtube-content-repurposer"],
+  "framework": {
+    "principle": "O YouTube não ranqueia vídeos, ranqueia pacotes. Título + thumbnail decidem o CTR; CTR + retenção decidem a distribuição.",
+    "title_formulas": [
+      { "name": "Resultado + Prazo", "structure": "[Resultado desejado] em [prazo concreto]", "example": "Do zero a 10k inscritos em 90 dias" },
+      { "name": "Contra-intuitivo", "structure": "[Crença comum] está errada — [nova tese]", "example": "Postar todo dia está matando seu canal" },
+      { "name": "Custo do erro", "structure": "O erro de [ação] que custa [perda]", "example": "O erro de thumbnail que custa metade dos seus cliques" },
+      { "name": "Curiosity gap", "structure": "[Fato específico] + o que ninguém explica", "example": "Por que vídeos piores que o seu têm 10x mais views" },
+      { "name": "Lista qualificada", "structure": "[N] [coisas] que [resultado] ([qualificador])", "example": "7 hooks que seguram 80% da audiência (com exemplos)" },
+      { "name": "Experimento", "structure": "Testei [coisa] por [período] — [tease do resultado]", "example": "Testei títulos gerados por IA por 30 dias" }
+    ],
+    "title_rules": [
+      "Máximo ~55 caracteres visíveis — o corte no mobile mata a promessa",
+      "Palavra de busca principal no primeiro terço",
+      "Escrever 5 candidatos por vídeo, ranquear com a pergunta: 'qual eu clicaria sem conhecer o canal?'",
+      "Nunca repetir o texto da thumbnail"
+    ],
+    "description_layers": {
+      "layer_1_hook": "Primeiras 2 linhas (visíveis sem expandir): reforço da promessa + keyword principal. É o snippet de busca",
+      "layer_2_context": "Parágrafo do que o vídeo cobre com variações semânticas da keyword + capítulos",
+      "layer_3_links": "CTA de aquisição (lead magnet, produto), vídeos relacionados, redes"
+    },
+    "chapters_and_tags": {
+      "chapters": "Capítulos nomeados como micro-promessas ('O erro nº1', não 'Parte 1') — aparecem na busca do Google e seguram retenção",
+      "tags": "Peso baixo no ranking: usar 5–8 com keyword, variações e erros de grafia comuns. Não gastar tempo além disso",
+      "hashtags": "Máximo 3, acima do título — só as que agrupam conteúdo do próprio canal"
+    },
+    "multilingual_protocol": {
+      "tier_1_sempre": "Legendas revisadas no idioma original + inglês (auto-translate revisado). Custo ~zero via youtube-automation-stack",
+      "tier_2_metadata": "Títulos e descrições localizados para os 3 idiomas com maior audiência externa (ver Analytics > Público > idioma das legendas). YouTube exibe metadata no idioma do espectador",
+      "tier_3_dublagem": "Trilha multi-áudio (dublagem IA revisada ou humana) quando um idioma passa de 15% das views — mesma URL, distribuição multiplicada",
+      "rule": "Localizar títulos com falante ou LLM instruído por mercado — tradução literal de título quase sempre perde o gancho; usar o reference-scout para ver como o nicho daquele idioma titula"
+    },
+    "publish_checklist": [
+      "Título final ≤ 55 chars visíveis, keyword no início, aprovado contra a thumbnail",
+      "Descrição nas 3 camadas + capítulos nomeados como promessa",
+      "Legendas revisadas (original + inglês)",
+      "Metadata localizada nos idiomas tier-2",
+      "End screen apontando para o vídeo mais conectado do canal",
+      "Card fixado no comentário com o CTA de aquisição"
+    ],
+    "handoff": "Recebe do pesquisador: ideia + evidência. Entrega ao diretor: título aprovado + promessa a cumprir. Entrega ao auditor: hipótese de CTR e keywords-alvo para leitura"
+  },
+  "acquisition_role": "Transforma cada vídeo em ativo de busca permanente e multiplica distribuição via localização — o mesmo custo de produção alcançando mercados em vários idiomas, com CTA de aquisição embutido em toda descrição."
+}
